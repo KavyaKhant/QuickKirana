@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories — QuickKirana</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="categories.html" class="active">📦 Categories</a></li>
+        <li><a href="monthly-list.html">📋 Monthly List</a></li>
+        <li><a href="cart.html">🛒 Cart</a></li>
+        <li><a href="track-order.html">🚚 Track Order</a></li>
+        <li><a href="feedback.html">⭐ Feedback</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>📦 Shop by Category</h2>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search products..." onkeyup="filterProducts()">
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <div class="category-card" onclick="showCategory('Grains')">
+          <span class="cat-icon">🌾</span>
+          <h4>Grains</h4>
+        </div>
+        <div class="category-card" onclick="showCategory('Dairy')">
+          <span class="cat-icon">🥛</span>
+          <h4>Dairy</h4>
+        </div>
+        <div class="category-card" onclick="showCategory('Snacks')">
+          <span class="cat-icon">🍪</span>
+          <h4>Snacks</h4>
+        </div>
+        <div class="category-card" onclick="showCategory('Beverages')">
+          <span class="cat-icon">☕</span>
+          <h4>Beverages</h4>
+        </div>
+        <div class="category-card" onclick="showCategory('Fruits')">
+          <span class="cat-icon">🍎</span>
+          <h4>Fruits</h4>
+        </div>
+        <div class="category-card" onclick="showCategory('Vegetables')">
+          <span class="cat-icon">🥦</span>
+          <h4>Vegetables</h4>
+        </div>
+      </div>
+
+      <!-- PRODUCTS SECTION -->
+      <h2 style="margin-top:40px;">🛒 Products</h2>
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+  </div>
+
+  <script>
+    var products = [
+      { name: 'Basmati Rice 5kg', icon: '🍚', price: 450, cat: 'Grains' },
+      { name: 'Toor Dal 1kg', icon: '🫘', price: 180, cat: 'Grains' },
+      { name: 'Wheat Flour 5kg', icon: '🌾', price: 300, cat: 'Grains' },
+      { name: 'Milk 500ml', icon: '🥛', price: 30, cat: 'Dairy' },
+      { name: 'Paneer 200g', icon: '🧀', price: 90, cat: 'Dairy' },
+      { name: 'Butter 100g', icon: '🧈', price: 60, cat: 'Dairy' },
+      { name: 'Biscuits', icon: '🍪', price: 40, cat: 'Snacks' },
+      { name: 'Chips', icon: '🍟', price: 50, cat: 'Snacks' },
+      { name: 'Tea Powder', icon: '☕', price: 250, cat: 'Beverages' },
+      { name: 'Coffee', icon: '☕', price: 350, cat: 'Beverages' },
+      { name: 'Apple 1kg', icon: '🍎', price: 180, cat: 'Fruits' },
+      { name: 'Banana 1 dozen', icon: '🍌', price: 60, cat: 'Fruits' },
+      { name: 'Tomato 1kg', icon: '🍅', price: 40, cat: 'Vegetables' },
+      { name: 'Onion 1kg', icon: '🧅', price: 35, cat: 'Vegetables' }
+    ];
+
+    var currentFilter = '';
+
+    function renderProducts(filterCat, searchText) {
+      var grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        if (filterCat && p.cat !== filterCat) continue;
+        if (searchText && p.name.toLowerCase().indexOf(searchText.toLowerCase()) === -1) continue;
+
+        var card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML =
+          '<div class="product-img">' + p.icon + '</div>' +
+          '<div class="product-info">' +
+            '<h4>' + p.name + '</h4>' +
+            '<div class="price">₹' + p.price + '</div>' +
+            '<button class="btn btn-primary" onclick="addToCart(\'' + p.name + '\')">Add to Cart</button>' +
+          '</div>';
+        grid.appendChild(card);
+      }
+    }
+
+    function showCategory(cat) {
+      currentFilter = cat;
+      renderProducts(cat, '');
+    }
+
+    function filterProducts() {
+      var text = document.getElementById('searchInput').value;
+      renderProducts(currentFilter, text);
+    }
+
+    function addToCart(name) {
+      alert(name + ' added to cart! (Demo)');
+    }
+
+    renderProducts('', '');
+  </script>
+
+</body>
+</html>

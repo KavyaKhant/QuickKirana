@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — QuickKirana</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>QuickKirana</h3>
+      <ul>
+        <li><a href="dashboard.html" class="active">🏠 Dashboard</a></li>
+        <li><a href="categories.html">📦 Categories</a></li>
+        <li><a href="monthly-list.html">📋 Monthly List</a></li>
+        <li><a href="cart.html">🛒 Cart</a></li>
+        <li><a href="track-order.html">🚚 Track Order</a></li>
+        <li><a href="feedback.html">⭐ Feedback</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <h2>Welcome back, Priya! 👋</h2>
+
+      <!-- Smart Reminder -->
+      <div class="reminder-box">
+        <div class="reminder-icon">🔔</div>
+        <div>
+          <strong>Smart Reminder:</strong> You usually order Rice and Dal around this time of the month.
+          <a href="monthly-list.html" style="color:#e67e22;font-weight:600;">Go to Monthly List →</a>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card-grid">
+        <a href="monthly-list.html" class="feature-card">
+          <div class="icon">📋</div>
+          <h3>My Monthly List</h3>
+          <p>Reorder your saved list in one tap</p>
+        </a>
+        <a href="categories.html" class="feature-card">
+          <div class="icon">📦</div>
+          <h3>Browse Products</h3>
+          <p>Explore categories and offers</p>
+        </a>
+        <a href="track-order.html" class="feature-card">
+          <div class="icon">🚚</div>
+          <h3>Track Order</h3>
+          <p>See real-time delivery status</p>
+        </a>
+        <a href="cart.html" class="feature-card">
+          <div class="icon">🛒</div>
+          <h3>My Cart</h3>
+          <p>Review items and checkout</p>
+        </a>
+      </div>
+
+      <!-- Budget Summary -->
+      <div class="budget-box">
+        <h3>💰 Budget Tracker — This Month</h3>
+        <p>You have spent <strong>₹3,200</strong> of your <strong>₹5,000</strong> monthly budget.</p>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 64%;"></div>
+        </div>
+        <p style="font-size:13px;color:#7f8c8d;">64% used — ₹1,800 remaining</p>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

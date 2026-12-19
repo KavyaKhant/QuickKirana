@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Payment — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html" class="active">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>💳 Manage Payments</h2>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Order #</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th></tr>
+        </thead>
+        <tbody id="payTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var payments = [
+      { order: 'QK1024', customer: 'Priya Sharma', amount: 720, method: 'COD', status: 'Pending' },
+      { order: 'QK1023', customer: 'Neha Patel', amount: 450, method: 'Online', status: 'Paid' },
+      { order: 'QK1022', customer: 'Anita Desai', amount: 1180, method: 'Online', status: 'Paid' }
+    ];
+
+    function renderPayments() {
+      var body = document.getElementById('payTable');
+      body.innerHTML = '';
+      for (var i = 0; i < payments.length; i++) {
+        var p = payments[i];
+        var badge = p.status === 'Paid' ? 'badge-green' : 'badge-orange';
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>#' + p.order + '</td>' +
+          '<td>' + p.customer + '</td>' +
+          '<td>₹' + p.amount + '</td>' +
+          '<td>' + p.method + '</td>' +
+          '<td><span class="badge ' + badge + '">' + p.status + '</span></td>';
+        body.appendChild(tr);
+      }
+    }
+
+    renderPayments();
+  </script>
+</body>
+</html>

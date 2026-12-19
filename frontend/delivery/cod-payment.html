@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COD Payment — QuickKirana Delivery</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Delivery</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="assigned-orders.html">📦 Assigned Orders</a></li>
+        <li><a href="cod-payment.html" class="active">💵 COD Payment</a></li>
+        <li><a href="update-status.html">🔄 Update Status</a></li>
+        <li><a href="history.html">📜 History</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>💵 Collect COD Payment</h2>
+
+      <div class="monthly-list-container">
+        <p style="margin-bottom:15px;">Order <strong>#QK1024</strong> — Customer: Priya Sharma</p>
+        <p style="font-size:32px;font-weight:700;color:#27ae60;margin-bottom:20px;">₹720</p>
+
+        <button class="btn btn-primary" style="width:100%;padding:16px;" onclick="collectCOD()">
+          ✅ Mark Cash Collected
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function collectCOD() {
+      alert('✅ COD payment of ₹720 marked as collected! (Demo)');
+      window.location.href = 'assigned-orders.html';
+    }
+  </script>
+</body>
+</html>

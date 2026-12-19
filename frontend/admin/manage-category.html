@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Category — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html" class="active">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>📂 Manage Categories</h2>
+
+      <div class="monthly-list-container" style="margin-bottom:25px;">
+        <div class="form-group">
+          <label>Category Name</label>
+          <input type="text" id="catName" placeholder="e.g. Grains">
+        </div>
+        <div class="form-group">
+          <label>Icon (emoji)</label>
+          <input type="text" id="catIcon" placeholder="🌾" maxlength="2">
+        </div>
+        <button class="btn btn-primary" onclick="addCategory()">+ Add Category</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Icon</th><th>Category Name</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="catTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var categories = [
+      { name: 'Grains', icon: '🌾' },
+      { name: 'Dairy', icon: '🥛' },
+      { name: 'Snacks', icon: '🍪' }
+    ];
+
+    function renderCategories() {
+      var body = document.getElementById('catTable');
+      body.innerHTML = '';
+      for (var i = 0; i < categories.length; i++) {
+        var c = categories[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td style="font-size:24px;">' + c.icon + '</td>' +
+          '<td>' + c.name + '</td>' +
+          '<td>' +
+            '<button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="editCategory(' + i + ')">Edit</button> ' +
+            '<button class="btn" style="padding:6px 14px;font-size:12px;background:#e74c3c;color:#fff;" onclick="deleteCategory(' + i + ')">Delete</button>' +
+          '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    function addCategory() {
+      var name = document.getElementById('catName').value.trim();
+      var icon = document.getElementById('catIcon').value.trim() || '📦';
+      if (name === '') { alert('Enter a category name.'); return; }
+      categories.push({ name: name, icon: icon });
+      document.getElementById('catName').value = '';
+      document.getElementById('catIcon').value = '';
+      renderCategories();
+    }
+
+    function editCategory(i) {
+      var newName = prompt('New category name:', categories[i].name);
+      if (newName !== null && newName.trim() !== '') {
+        categories[i].name = newName.trim();
+        renderCategories();
+      }
+    }
+
+    function deleteCategory(i) {
+      if (confirm('Delete ' + categories[i].name + '?')) {
+        categories.splice(i, 1);
+        renderCategories();
+      }
+    }
+
+    renderCategories();
+  </script>
+</body>
+</html>

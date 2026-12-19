@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Delivery Staff — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html" class="active">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>🚚 Manage Delivery Staff</h2>
+
+      <div class="monthly-list-container" style="margin-bottom:25px;">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="dpName" placeholder="Ramesh Kumar">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="dpPhone" placeholder="9876543210">
+        </div>
+        <button class="btn btn-primary" onclick="addStaff()">+ Add Delivery Person</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Name</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="staffTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var staff = [
+      { name: 'Ramesh Kumar', phone: '9876543210', active: true },
+      { name: 'Suresh Yadav', phone: '9876501234', active: true }
+    ];
+
+    function renderStaff() {
+      var body = document.getElementById('staffTable');
+      body.innerHTML = '';
+      for (var i = 0; i < staff.length; i++) {
+        var s = staff[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + s.name + '</td>' +
+          '<td>' + s.phone + '</td>' +
+          '<td><span class="badge ' + (s.active ? 'badge-green' : 'badge-red') + '">' + (s.active ? 'Active' : 'Inactive') + '</span></td>' +
+          '<td>' +
+            '<button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="toggleStaff(' + i + ')">Toggle</button> ' +
+            '<button class="btn" style="padding:6px 14px;font-size:12px;background:#e74c3c;color:#fff;" onclick="deleteStaff(' + i + ')">Remove</button>' +
+          '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    function addStaff() {
+      var name = document.getElementById('dpName').value.trim();
+      var phone = document.getElementById('dpPhone').value.trim();
+      if (name === '' || phone === '') { alert('Fill all fields.'); return; }
+      staff.push({ name: name, phone: phone, active: true });
+      document.getElementById('dpName').value = '';
+      document.getElementById('dpPhone').value = '';
+      renderStaff();
+    }
+
+    function toggleStaff(i) {
+      staff[i].active = !staff[i].active;
+      renderStaff();
+    }
+
+    function deleteStaff(i) {
+      if (confirm('Remove ' + staff[i].name + '?')) {
+        staff.splice(i, 1);
+        renderStaff();
+      }
+    }
+
+    renderStaff();
+  </script>
+</body>
+</html>

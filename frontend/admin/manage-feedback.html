@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Feedback — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html" class="active">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>⭐ Customer Feedback</h2>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Customer</th><th>Rating</th><th>Feedback</th><th>Date</th></tr>
+        </thead>
+        <tbody id="fbTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var feedbacks = [
+      { customer: 'Priya Sharma', rating: 5, text: 'Very fast delivery, loved the one-tap reorder!', date: '12 Feb 2026' },
+      { customer: 'Neha Patel', rating: 4, text: 'Monthly list feature saved me so much time.', date: '11 Feb 2026' },
+      { customer: 'Anita Desai', rating: 5, text: 'Fresh products and on-time delivery.', date: '10 Feb 2026' }
+    ];
+
+    function renderFeedback() {
+      var body = document.getElementById('fbTable');
+      body.innerHTML = '';
+      for (var i = 0; i < feedbacks.length; i++) {
+        var f = feedbacks[i];
+        var stars = '⭐'.repeat(f.rating);
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + f.customer + '</td>' +
+          '<td>' + stars + '</td>' +
+          '<td>' + f.text + '</td>' +
+          '<td>' + f.date + '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    renderFeedback();
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Status — QuickKirana Delivery</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Delivery</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="assigned-orders.html">📦 Assigned Orders</a></li>
+        <li><a href="cod-payment.html">💵 COD Payment</a></li>
+        <li><a href="update-status.html" class="active">🔄 Update Status</a></li>
+        <li><a href="history.html">📜 History</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>🔄 Update Delivery Status</h2>
+
+      <div class="monthly-list-container" style="max-width:500px;">
+        <div class="form-group">
+          <label>Order #</label>
+          <input type="text" value="QK1024" readonly>
+        </div>
+        <div class="form-group">
+          <label>New Status</label>
+          <select id="newStatus">
+            <option>Out for Delivery</option>
+            <option>Delivered</option>
+            <option>Returned</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="updateStatus()">Update Status</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function updateStatus() {
+      var status = document.getElementById('newStatus').value;
+      alert('Status updated to: ' + status + ' (Demo)');
+      window.location.href = 'assigned-orders.html';
+    }
+  </script>
+</body>
+</html>

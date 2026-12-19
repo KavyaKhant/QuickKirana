@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html" class="active">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>👥 Manage Users</h2>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var users = [
+      { name: 'Priya Sharma', email: 'priya@example.com', phone: '9876543210', blocked: false },
+      { name: 'Neha Patel', email: 'neha@example.com', phone: '9876543211', blocked: false },
+      { name: 'Anita Desai', email: 'anita@example.com', phone: '9876543212', blocked: true }
+    ];
+
+    function renderUsers() {
+      var body = document.getElementById('userTable');
+      body.innerHTML = '';
+      for (var i = 0; i < users.length; i++) {
+        var u = users[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + u.name + '</td>' +
+          '<td>' + u.email + '</td>' +
+          '<td>' + u.phone + '</td>' +
+          '<td><span class="badge ' + (u.blocked ? 'badge-red' : 'badge-green') + '">' + (u.blocked ? 'Blocked' : 'Active') + '</span></td>' +
+          '<td>' +
+            '<button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="toggleBlock(' + i + ')">' + (u.blocked ? 'Unblock' : 'Block') + '</button>' +
+          '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    function toggleBlock(i) {
+      users[i].blocked = !users[i].blocked;
+      renderUsers();
+    }
+
+    renderUsers();
+  </script>
+</body>
+</html>

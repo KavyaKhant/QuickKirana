@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly List — QuickKirana</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>QuickKirana</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="categories.html">📦 Categories</a></li>
+        <li><a href="monthly-list.html" class="active">📋 Monthly List</a></li>
+        <li><a href="cart.html">🛒 Cart</a></li>
+        <li><a href="track-order.html">🚚 Track Order</a></li>
+        <li><a href="feedback.html">⭐ Feedback</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <div class="monthly-header">
+        <div>
+          <h2>📋 My Monthly List</h2>
+          <p>Your regular grocery items — ready to reorder in one tap.</p>
+        </div>
+        <button class="btn" onclick="openAddForm()">+ Add Item</button>
+      </div>
+
+      <!-- ADD ITEM FORM (hidden by default) -->
+      <div id="addForm" class="monthly-list-container" style="display:none; margin-bottom:20px;">
+        <h3 style="margin-bottom:15px;">Add New Item</h3>
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="newItemName" placeholder="e.g. Basmati Rice">
+        </div>
+        <div class="form-group">
+          <label>Icon (emoji)</label>
+          <input type="text" id="newItemIcon" placeholder="🍚" maxlength="2">
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="newItemQty" value="1" min="1">
+        </div>
+        <button class="btn btn-primary" onclick="addItem()">Save Item</button>
+        <button class="btn btn-outline" onclick="closeAddForm()">Cancel</button>
+      </div>
+
+      <!-- LIST -->
+      <div class="monthly-list-container">
+        <div id="monthlyItems">
+          <!-- Items are rendered by JS -->
+        </div>
+
+        <!-- BIG REORDER BUTTON -->
+        <button class="reorder-big-btn" onclick="reorderAll()">
+          ⚡ One-Tap Reorder All Items
+        </button>
+      </div>
+
+      <!-- BUDGET -->
+      <div class="budget-box">
+        <h3>💰 Estimated Monthly Cost</h3>
+        <p id="totalCost" style="font-size:26px;font-weight:700;color:#27ae60;">₹0</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="budgetBar" style="width:0%;"></div>
+        </div>
+        <p style="font-size:13px;color:#7f8c8d;">Budget: ₹5,000 / month</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Default saved list (later fetched from backend)
+    var monthlyList = [
+      { name: 'Basmati Rice', icon: '🍚', qty: 5, price: 450 },
+      { name: 'Toor Dal', icon: '🫘', qty: 2, price: 180 },
+      { name: 'Sunflower Oil', icon: '🛢️', qty: 1, price: 160 },
+      { name: 'Milk Packets', icon: '🥛', qty: 10, price: 60 },
+      { name: 'Wheat Flour', icon: '🌾', qty: 5, price: 300 },
+      { name: 'Sugar', icon: '🍬', qty: 2, price: 90 }
+    ];
+
+    var budget = 5000;
+
+    function renderList() {
+      var container = document.getElementById('monthlyItems');
+      container.innerHTML = '';
+      var total = 0;
+
+      for (var i = 0; i < monthlyList.length; i++) {
+        var item = monthlyList[i];
+        total += item.price * item.qty;
+
+        var div = document.createElement('div');
+        div.className = 'monthly-item';
+        div.innerHTML =
+          '<div class="item-left">' +
+            '<span class="item-icon">' + item.icon + '</span>' +
+            '<div>' +
+              '<div class="item-name">' + item.name + '</div>' +
+              '<div class="item-qty">Qty: ' + item.qty + ' • ₹' + (item.price * item.qty) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="item-actions">' +
+            '<button class="qty-btn" onclick="changeQty(' + i + ', -1)">−</button>' +
+            '<button class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>' +
+            '<button class="remove-btn" onclick="removeItem(' + i + ')">🗑️</button>' +
+          '</div>';
+        container.appendChild(div);
+      }
+
+      // Update total
+      document.getElementById('totalCost').innerText = '₹' + total;
+
+      // Update budget bar
+      var percent = Math.min((total / budget) * 100, 100);
+      document.getElementById('budgetBar').style.width = percent + '%';
+    }
+
+    function changeQty(index, delta) {
+      monthlyList[index].qty += delta;
+      if (monthlyList[index].qty < 1) monthlyList[index].qty = 1;
+      renderList();
+    }
+
+    function removeItem(index) {
+      if (confirm('Remove ' + monthlyList[index].name + ' from your list?')) {
+        monthlyList.splice(index, 1);
+        renderList();
+      }
+    }
+
+    function openAddForm() {
+      document.getElementById('addForm').style.display = 'block';
+    }
+
+    function closeAddForm() {
+      document.getElementById('addForm').style.display = 'none';
+    }
+
+    function addItem() {
+      var name = document.getElementById('newItemName').value.trim();
+      var icon = document.getElementById('newItemIcon').value.trim() || '🛒';
+      var qty = parseInt(document.getElementById('newItemQty').value) || 1;
+
+      if (name === '') {
+        alert('Please enter an item name.');
+        return;
+      }
+
+      monthlyList.push({ name: name, icon: icon, qty: qty, price: 100 });
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemIcon').value = '';
+      document.getElementById('newItemQty').value = 1;
+      closeAddForm();
+      renderList();
+    }
+
+    function reorderAll() {
+      if (monthlyList.length === 0) {
+        alert('Your list is empty. Add items first.');
+        return;
+      }
+      alert('✅ All items from your Monthly List have been added to the cart!\n\nRedirecting to cart...');
+      window.location.href = 'cart.html';
+    }
+
+    // Initial render
+    renderList();
+  </script>
+
+</body>
+</html>

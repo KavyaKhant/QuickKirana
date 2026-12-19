@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Products — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html" class="active">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>📦 Manage Products</h2>
+
+      <div class="monthly-list-container" style="margin-bottom:25px;">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="pName" placeholder="Basmati Rice 5kg">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="pCat">
+            <option>Grains</option>
+            <option>Dairy</option>
+            <option>Snacks</option>
+            <option>Beverages</option>
+            <option>Fruits</option>
+            <option>Vegetables</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Icon (emoji)</label>
+          <input type="text" id="pIcon" placeholder="🍚" maxlength="2">
+        </div>
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input type="number" id="pPrice" placeholder="450">
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="pStock" placeholder="50">
+        </div>
+        <button class="btn btn-primary" onclick="addProduct()">+ Add Product</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Icon</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="prodTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var products = [
+      { name: 'Basmati Rice 5kg', cat: 'Grains', icon: '🍚', price: 450, stock: 30 },
+      { name: 'Milk 500ml', cat: 'Dairy', icon: '🥛', price: 30, stock: 100 },
+      { name: 'Toor Dal 1kg', cat: 'Grains', icon: '🫘', price: 180, stock: 45 }
+    ];
+
+    function renderProducts() {
+      var body = document.getElementById('prodTable');
+      body.innerHTML = '';
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        var stockClass = p.stock > 10 ? 'badge-green' : 'badge-red';
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td style="font-size:24px;">' + p.icon + '</td>' +
+          '<td>' + p.name + '</td>' +
+          '<td>' + p.cat + '</td>' +
+          '<td>₹' + p.price + '</td>' +
+          '<td><span class="badge ' + stockClass + '">' + p.stock + ' left</span></td>' +
+          '<td>' +
+            '<button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="editProduct(' + i + ')">Edit</button> ' +
+            '<button class="btn" style="padding:6px 14px;font-size:12px;background:#e74c3c;color:#fff;" onclick="deleteProduct(' + i + ')">Delete</button>' +
+          '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    function addProduct() {
+      var name = document.getElementById('pName').value.trim();
+      var price = document.getElementById('pPrice').value;
+      var stock = document.getElementById('pStock').value;
+      if (name === '' || price === '' || stock === '') { alert('Fill all fields.'); return; }
+      products.push({
+        name: name,
+        cat: document.getElementById('pCat').value,
+        icon: document.getElementById('pIcon').value.trim() || '📦',
+        price: parseInt(price),
+        stock: parseInt(stock)
+      });
+      document.getElementById('pName').value = '';
+      document.getElementById('pIcon').value = '';
+      document.getElementById('pPrice').value = '';
+      document.getElementById('pStock').value = '';
+      renderProducts();
+    }
+
+    function editProduct(i) {
+      var newPrice = prompt('New price:', products[i].price);
+      if (newPrice !== null && newPrice !== '') {
+        products[i].price = parseInt(newPrice);
+        renderProducts();
+      }
+    }
+
+    function deleteProduct(i) {
+      if (confirm('Delete ' + products[i].name + '?')) {
+        products.splice(i, 1);
+        renderProducts();
+      }
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>

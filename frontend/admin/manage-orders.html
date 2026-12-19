@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Orders — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html" class="active">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>🧾 Manage Orders</h2>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="orderTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var orders = [
+      { id: 'QK1024', customer: 'Priya Sharma', total: 720, status: 'Out for Delivery' },
+      { id: 'QK1023', customer: 'Neha Patel', total: 450, status: 'Packed' },
+      { id: 'QK1022', customer: 'Anita Desai', total: 1180, status: 'Delivered' }
+    ];
+
+    function statusBadge(status) {
+      if (status === 'Delivered') return 'badge-green';
+      if (status === 'Out for Delivery' || status === 'Packed') return 'badge-orange';
+      return 'badge-red';
+    }
+
+    function renderOrders() {
+      var body = document.getElementById('orderTable');
+      body.innerHTML = '';
+      for (var i = 0; i < orders.length; i++) {
+        var o = orders[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>#' + o.id + '</strong></td>' +
+          '<td>' + o.customer + '</td>' +
+          '<td>₹' + o.total + '</td>' +
+          '<td><span class="badge ' + statusBadge(o.status) + '">' + o.status + '</span></td>' +
+          '<td>' +
+            '<button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="updateStatus(' + i + ')">Update Status</button>' +
+          '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    function updateStatus(i) {
+      var options = ['Placed', 'Packed', 'Out for Delivery', 'Delivered'];
+      var current = orders[i].status;
+      var nextIndex = (options.indexOf(current) + 1) % options.length;
+      orders[i].status = options[nextIndex];
+      renderOrders();
+    }
+
+    renderOrders();
+  </script>
+</body>
+</html>

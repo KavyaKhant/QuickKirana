@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — QuickKirana</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="categories.html">📦 Categories</a></li>
+        <li><a href="monthly-list.html">📋 Monthly List</a></li>
+        <li><a href="cart.html" class="active">🛒 Cart</a></li>
+        <li><a href="track-order.html">🚚 Track Order</a></li>
+        <li><a href="feedback.html">⭐ Feedback</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>🛒 My Cart</h2>
+      <div id="cartItems"></div>
+
+      <div class="cart-summary">
+        <div class="total">Total: <span id="cartTotal">₹0</span></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="checkout()">Proceed to Checkout →</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    var cart = [
+      { name: 'Basmati Rice 5kg', icon: '🍚', qty: 1, price: 450 },
+      { name: 'Milk 500ml', icon: '🥛', qty: 10, price: 30 },
+      { name: 'Toor Dal 1kg', icon: '🫘', qty: 2, price: 180 }
+    ];
+
+    function renderCart() {
+      var box = document.getElementById('cartItems');
+      box.innerHTML = '';
+      var total = 0;
+
+      for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        total += item.price * item.qty;
+
+        var div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML =
+          '<div class="item-left">' +
+            '<span class="item-icon" style="font-size:28px;">' + item.icon + '</span>' +
+            '<div>' +
+              '<div class="item-name">' + item.name + '</div>' +
+              '<div class="item-qty">Qty: ' + item.qty + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div><strong>₹' + (item.price * item.qty) + '</strong></div>';
+        box.appendChild(div);
+      }
+
+      document.getElementById('cartTotal').innerText = '₹' + total;
+    }
+
+    function checkout() {
+      alert('✅ Order placed successfully! (Demo)\n\nYour groceries will be delivered soon.');
+      window.location.href = 'track-order.html';
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

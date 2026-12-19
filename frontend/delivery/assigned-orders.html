@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assigned Orders — QuickKirana Delivery</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Delivery</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="assigned-orders.html" class="active">📦 Assigned Orders</a></li>
+        <li><a href="cod-payment.html">💵 COD Payment</a></li>
+        <li><a href="update-status.html">🔄 Update Status</a></li>
+        <li><a href="history.html">📜 History</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>📦 Assigned Orders</h2>
+
+      <div id="orderList"></div>
+    </main>
+  </div>
+
+  <script>
+    var orders = [
+      { id: 'QK1024', customer: 'Priya Sharma', address: 'Flat 204, Green Residency, Pune', amount: 720, cod: true },
+      { id: 'QK1025', customer: 'Neha Patel', address: 'B-12, Sunrise Apartments, Pune', amount: 450, cod: false },
+      { id: 'QK1026', customer: 'Anita Desai', address: 'C-7, Lake View, Pune', amount: 1180, cod: true }
+    ];
+
+    function renderOrders() {
+      var box = document.getElementById('orderList');
+      box.innerHTML = '';
+      for (var i = 0; i < orders.length; i++) {
+        var o = orders[i];
+        var div = document.createElement('div');
+        div.className = 'monthly-list-container';
+        div.style.marginBottom = '18px';
+        div.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">' +
+            '<div>' +
+              '<h3 style="color:#27ae60;">#' + o.id + '</h3>' +
+              '<p><strong>Customer:</strong> ' + o.customer + '</p>' +
+              '<p><strong>Address:</strong> ' + o.address + '</p>' +
+              '<p><strong>Amount:</strong> ₹' + o.amount + ' ' + (o.cod ? '<span class="badge badge-orange">COD</span>' : '<span class="badge badge-green">Prepaid</span>') + '</p>' +
+            '</div>' +
+            '<div>' +
+              '<button class="btn btn-primary" onclick="startDelivery(\'' + o.id + '\')">Start Delivery</button>' +
+            '</div>' +
+          '</div>';
+        box.appendChild(div);
+      }
+    }
+
+    function startDelivery(id) {
+      alert('Delivery for #' + id + ' started! (Demo)');
+      window.location.href = 'update-status.html';
+    }
+
+    renderOrders();
+  </script>
+</body>
+</html>

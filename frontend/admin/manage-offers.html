@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Offers — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html" class="active">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>🏷️ Manage Offers</h2>
+
+      <div class="monthly-list-container" style="margin-bottom:25px;">
+        <div class="form-group">
+          <label>Offer Title</label>
+          <input type="text" id="offerTitle" placeholder="e.g. 10% OFF on Rice">
+        </div>
+        <div class="form-group">
+          <label>Discount (%)</label>
+          <input type="number" id="offerDiscount" placeholder="10">
+        </div>
+        <button class="btn btn-primary" onclick="addOffer()">+ Add Offer</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Offer</th><th>Discount</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="offerTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var offers = [
+      { title: '10% OFF on Grains', discount: 10, active: true },
+      { title: 'Flat ₹50 OFF on Dairy', discount: 5, active: true }
+    ];
+
+    function renderOffers() {
+      var body = document.getElementById('offerTable');
+      body.innerHTML = '';
+      for (var i = 0; i < offers.length; i++) {
+        var o = offers[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + o.title + '</td>' +
+          '<td>' + o.discount + '%</td>' +
+          '<td><span class="badge ' + (o.active ? 'badge-green' : 'badge-red') + '">' + (o.active ? 'Active' : 'Inactive') + '</span></td>' +
+          '<td>' +
+            '<button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="toggleOffer(' + i + ')">Toggle</button> ' +
+            '<button class="btn" style="padding:6px 14px;font-size:12px;background:#e74c3c;color:#fff;" onclick="deleteOffer(' + i + ')">Delete</button>' +
+          '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    function addOffer() {
+      var title = document.getElementById('offerTitle').value.trim();
+      var discount = document.getElementById('offerDiscount').value;
+      if (title === '' || discount === '') { alert('Fill all fields.'); return; }
+      offers.push({ title: title, discount: parseInt(discount), active: true });
+      document.getElementById('offerTitle').value = '';
+      document.getElementById('offerDiscount').value = '';
+      renderOffers();
+    }
+
+    function toggleOffer(i) {
+      offers[i].active = !offers[i].active;
+      renderOffers();
+    }
+
+    function deleteOffer(i) {
+      if (confirm('Delete this offer?')) {
+        offers.splice(i, 1);
+        renderOffers();
+      }
+    }
+
+    renderOffers();
+  </script>
+</body>
+</html>

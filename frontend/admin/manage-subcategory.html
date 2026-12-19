@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Sub-Category — QuickKirana Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h3>QuickKirana Admin</h3>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="manage-category.html">📂 Categories</a></li>
+        <li><a href="manage-subcategory.html" class="active">📁 Sub-Categories</a></li>
+        <li><a href="manage-products.html">📦 Products</a></li>
+        <li><a href="manage-offers.html">🏷️ Offers</a></li>
+        <li><a href="manage-orders.html">🧾 Orders</a></li>
+        <li><a href="manage-payment.html">💳 Payments</a></li>
+        <li><a href="manage-feedback.html">⭐ Feedback</a></li>
+        <li><a href="manage-delivery-person.html">🚚 Delivery Staff</a></li>
+        <li><a href="manage-users.html">👥 Users</a></li>
+        <li><a href="reports.html">📊 Reports</a></li>
+        <li><a href="../index.html">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h2>📁 Manage Sub-Categories</h2>
+
+      <div class="monthly-list-container" style="margin-bottom:25px;">
+        <div class="form-group">
+          <label>Parent Category</label>
+          <select id="parentCat">
+            <option>Grains</option>
+            <option>Dairy</option>
+            <option>Snacks</option>
+            <option>Beverages</option>
+            <option>Fruits</option>
+            <option>Vegetables</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sub-Category Name</label>
+          <input type="text" id="subName" placeholder="e.g. Rice">
+        </div>
+        <button class="btn btn-primary" onclick="addSub()">+ Add Sub-Category</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Parent Category</th><th>Sub-Category</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="subTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    var subcats = [
+      { parent: 'Grains', name: 'Rice' },
+      { parent: 'Grains', name: 'Flour' },
+      { parent: 'Dairy', name: 'Milk' },
+      { parent: 'Dairy', name: 'Paneer' }
+    ];
+
+    function renderSubs() {
+      var body = document.getElementById('subTable');
+      body.innerHTML = '';
+      for (var i = 0; i < subcats.length; i++) {
+        var s = subcats[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + s.parent + '</td>' +
+          '<td>' + s.name + '</td>' +
+          '<td>' +
+            '<button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="editSub(' + i + ')">Edit</button> ' +
+            '<button class="btn" style="padding:6px 14px;font-size:12px;background:#e74c3c;color:#fff;" onclick="deleteSub(' + i + ')">Delete</button>' +
+          '</td>';
+        body.appendChild(tr);
+      }
+    }
+
+    function addSub() {
+      var parent = document.getElementById('parentCat').value;
+      var name = document.getElementById('subName').value.trim();
+      if (name === '') { alert('Enter a sub-category name.'); return; }
+      subcats.push({ parent: parent, name: name });
+      document.getElementById('subName').value = '';
+      renderSubs();
+    }
+
+    function editSub(i) {
+      var newName = prompt('New sub-category name:', subcats[i].name);
+      if (newName !== null && newName.trim() !== '') {
+        subcats[i].name = newName.trim();
+        renderSubs();
+      }
+    }
+
+    function deleteSub(i) {
+      if (confirm('Delete ' + subcats[i].name + '?')) {
+        subcats.splice(i, 1);
+        renderSubs();
+      }
+    }
+
+    renderSubs();
+  </script>
+</body>
+</html>
