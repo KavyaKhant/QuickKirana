@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — QuickKirana</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Quick<span>Kirana</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <section class="features">
+    <h2 class="section-title">🧾 Checkout</h2>
+    <p class="section-sub">Complete your order in a few quick steps</p>
+
+    <div style="max-width:900px;margin:0 auto;display:flex;gap:25px;flex-wrap:wrap;">
+
+      <!-- Delivery Details Form -->
+      <div class="monthly-list-container" style="flex:1.2;min-width:280px;">
+        <h3 style="margin-bottom:18px;color:#27ae60;">📍 Delivery Details</h3>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Priya Sharma">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="9876543210">
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea rows="3" placeholder="Flat 204, Green Residency, Pune"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Pincode</label>
+          <input type="text" placeholder="411001">
+        </div>
+      </div>
+
+      <!-- Payment Summary -->
+      <div class="monthly-list-container" style="flex:1;min-width:260px;">
+        <h3 style="margin-bottom:18px;color:#27ae60;">💳 Payment</h3>
+
+        <div class="monthly-item" style="padding:10px 0;">
+          <span>Basmati Rice 5kg × 1</span>
+          <strong>₹450</strong>
+        </div>
+        <div class="monthly-item" style="padding:10px 0;">
+          <span>Milk 500ml × 10</span>
+          <strong>₹300</strong>
+        </div>
+        <div class="monthly-item" style="padding:10px 0;">
+          <span>Toor Dal 1kg × 2</span>
+          <strong>₹360</strong>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #eee;margin:12px 0;">
+
+        <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#27ae60;">
+          <span>Total</span>
+          <span>₹1,110</span>
+        </div>
+
+        <div class="form-group" style="margin-top:20px;">
+          <label>Payment Method</label>
+          <select>
+            <option>Cash on Delivery (COD)</option>
+            <option>UPI</option>
+            <option>Card</option>
+            <option>Net Banking</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;padding:14px;" onclick="placeOrder()">
+          ✅ Place Order
+        </button>
+
+        <p style="font-size:12px;color:#7f8c8d;text-align:center;margin-top:12px;">
+          Your order will be delivered within the shortest possible time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function placeOrder() {
+      alert('✅ Order placed successfully! (Demo)\n\nThank you for shopping with QuickKirana.');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <footer class="footer">
+    <p>© 2026 <span>QuickKirana</span> — Smart Grocery Ordering for Working Women</p>
+  </footer>
+
+</body>
+</html>
